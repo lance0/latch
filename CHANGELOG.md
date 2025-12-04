@@ -5,6 +5,26 @@ All notable changes to Latch will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.6] - 2025-12-04
+
+### Security
+- **CRITICAL**: Updated peer dependencies to require patched versions for CVE-2025-55182
+  - `next: >=15.0.5` (was `>=15.0.0`)
+  - `react: >=19.0.1` (was `^19.0.0`)
+  - `react-dom: >=19.0.1` (was `^19.0.0`)
+- **Example apps**: Updated to use patched versions (Next.js 16.0.7, React 19.0.1)
+- **SECURITY.md**: Added security advisory with upgrade instructions
+
+### Notes
+- CVE-2025-55182 is a CVSS 10.0 remote code execution vulnerability in React Server Components
+- Latch does NOT directly depend on vulnerable packages (`react-server-dom-*`)
+- Your application may still be affected if using vulnerable versions of React/Next.js
+- **Upgrade immediately** if using: React 19.0.0, 19.1.0, 19.1.1, 19.2.0 or unpatched Next.js
+
+### Links
+- [React Security Advisory](https://react.dev/blog/2024/12/03/react-19-upgrade-guide)
+- [CVE-2025-55182](https://www.cve.org/CVERecord?id=CVE-2025-55182)
+
 ## [0.4.5] - 2025-11-17
 
 ### Changed

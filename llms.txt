@@ -2,7 +2,7 @@
 
 > Security-first OIDC authentication for Next.js 15+ with native Azure Government cloud support
 
-Version: 0.4.5
+Version: 0.4.6
 License: Apache-2.0
 Repository: https://github.com/lance0/latch
 npm: @lance0/latch
@@ -366,4 +366,4 @@ For questions, issues, or contributions:
 
 ---
 
-Last updated: 2025-11-17 (v0.4.5)
+Last updated: 2025-12-04 (v0.4.6)

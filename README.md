@@ -1,5 +1,7 @@
 # Latch
 
+> **⚠️ Security Update (December 2025):** CVE-2025-55182 affects React Server Components. Latch v0.4.6+ requires patched versions: `next>=15.0.5`, `react>=19.0.1`. See [SECURITY.md](./SECURITY.md) for details.
+
 **Modern OIDC for Next.js and Secure Clouds**
 
 Latch is a lightweight, security-minded authentication library for Next.js that implements OpenID Connect the right way — PKCE, refresh tokens, cookie sealing — and works in Azure Government clouds out of the box.

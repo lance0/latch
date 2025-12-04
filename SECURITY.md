@@ -1,10 +1,46 @@
 # Security Policy
 
+## ⚠️ Security Advisory (December 2025)
+
+**CVE-2025-55182: React Server Components Remote Code Execution**
+
+This critical vulnerability (CVSS 10.0) affects React Server Components. While Latch does not directly use the vulnerable packages (`react-server-dom-*`), **your application may be affected** if using vulnerable versions of React or Next.js.
+
+### Required Versions
+
+Starting with **Latch v0.4.6**, peer dependencies require patched versions:
+- `next: >=15.0.5` (patched versions: 15.0.5, 15.1.9, 15.2.6, 15.3.6, 15.4.8, 15.5.7, 16.0.7)
+- `react: >=19.0.1` (patched versions: 19.0.1, 19.1.2, 19.2.1)
+- `react-dom: >=19.0.1`
+
+### Immediate Action Required
+
+```bash
+# Check your current versions
+npm list react next
+
+# Update to patched versions
+npm install next@latest react@latest react-dom@latest
+
+# Or for specific version lines:
+npm install next@16.0.7 react@19.0.1 react-dom@19.0.1  # Next.js 16
+npm install next@15.0.5 react@19.0.1 react-dom@19.0.1  # Next.js 15
+```
+
+### More Information
+- [React Security Advisory](https://react.dev/blog/2024/12/03/react-19-upgrade-guide)
+- [CVE-2025-55182](https://www.cve.org/CVERecord?id=CVE-2025-55182)
+- [Next.js Changelog](https://nextjs.org/blog/CVE-2025-66478)
+
+---
+
 ## Supported Versions
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 0.1.x   | :white_check_mark: |
+| Version | Supported          | Notes |
+| ------- | ------------------ | ----- |
+| 0.4.6+  | :white_check_mark: | Requires patched React/Next.js |
+| 0.4.x   | :white_check_mark: | Upgrade to 0.4.6 recommended |
+| < 0.4.x | :x:                | Unsupported |
 
 ## Security Model
 
