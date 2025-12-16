@@ -1,6 +1,6 @@
 {
   "name": "@lance0/latch",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "description": "Security-first OIDC authentication for Next.js 15+ with native Azure Government cloud support",
   "license": "Apache-2.0",
   "author": "lance0",
@@ -52,7 +52,7 @@
     "jose": "^5.9.6"
   },
   "peerDependencies": {
-    "next": ">=15.0.5",
+    "next": ">=15.0.7",
     "react": ">=19.0.1",
     "react-dom": ">=19.0.1"
   },

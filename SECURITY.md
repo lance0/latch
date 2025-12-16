@@ -1,17 +1,33 @@
 # Security Policy
 
-## ⚠️ Security Advisory (December 2025)
+## ⚠️ Security Advisories (December 2025)
 
-**CVE-2025-55182: React Server Components Remote Code Execution**
+### Latest: CVE-2025-55183, CVE-2025-55184, CVE-2025-67779 (December 11, 2025)
 
-This critical vulnerability (CVSS 10.0) affects React Server Components. While Latch does not directly use the vulnerable packages (`react-server-dom-*`), **your application may be affected** if using vulnerable versions of React or Next.js.
+**Additional vulnerabilities found in React Server Components:**
+- **CVE-2025-55184 / CVE-2025-67779**: Denial of Service (High Severity) - Infinite loop hangs server
+- **CVE-2025-55183**: Source Code Exposure (Medium Severity) - Server Function source code leak
 
-### Required Versions
+**Note:** The initial fix for CVE-2025-55184 was incomplete. CVE-2025-67779 is the complete fix.
 
-Starting with **Latch v0.4.6**, peer dependencies require patched versions:
-- `next: >=15.0.5` (patched versions: 15.0.5, 15.1.9, 15.2.6, 15.3.6, 15.4.8, 15.5.7, 16.0.7)
-- `react: >=19.0.1` (patched versions: 19.0.1, 19.1.2, 19.2.1)
-- `react-dom: >=19.0.1`
+### Previous: CVE-2025-55182 (December 3, 2025)
+
+**Remote Code Execution (CVSS 10.0)** - Patched in React 19.0.1+ and Next.js 15.0.5+
+
+### Required Versions (as of Latch v0.4.7)
+
+| Next.js Version | Minimum Required |
+|-----------------|------------------|
+| 14.x            | 14.2.35          |
+| 15.0.x          | 15.0.7           |
+| 15.1.x          | 15.1.11          |
+| 15.2.x          | 15.2.8           |
+| 15.3.x          | 15.3.8           |
+| 15.4.x          | 15.4.10          |
+| 15.5.x          | 15.5.9           |
+| 16.0.x          | 16.0.10          |
+
+**React:** >= 19.0.1 (patched versions: 19.0.1, 19.1.2, 19.2.1)
 
 ### Immediate Action Required
 
@@ -19,18 +35,25 @@ Starting with **Latch v0.4.6**, peer dependencies require patched versions:
 # Check your current versions
 npm list react next
 
-# Update to patched versions
+# Upgrade to latest patched versions
 npm install next@latest react@latest react-dom@latest
 
-# Or for specific version lines:
-npm install next@16.0.7 react@19.0.1 react-dom@19.0.1  # Next.js 16
-npm install next@15.0.5 react@19.0.1 react-dom@19.0.1  # Next.js 15
+# Or use Vercel's interactive tool:
+npx fix-react2shell-next
+
+# Specific version lines:
+npm install next@16.0.10 react@19.0.1 react-dom@19.0.1  # Next.js 16
+npm install next@15.0.7 react@19.0.1 react-dom@19.0.1   # Next.js 15.0.x
+npm install next@14.2.35                                 # Next.js 14.x
 ```
 
 ### More Information
-- [React Security Advisory](https://react.dev/blog/2024/12/03/react-19-upgrade-guide)
-- [CVE-2025-55182](https://www.cve.org/CVERecord?id=CVE-2025-55182)
-- [Next.js Changelog](https://nextjs.org/blog/CVE-2025-66478)
+- [Next.js Security Update (Dec 11)](https://nextjs.org/blog/security-update-december-2025)
+- [React DoS/Source Code Exposure Advisory](https://react.dev/blog/2025/12/11/denial-of-service-and-source-code-exposure-in-react-server-components)
+- [CVE-2025-67779](https://www.cve.org/CVERecord?id=CVE-2025-67779) (Complete DoS fix)
+- [CVE-2025-55184](https://www.cve.org/CVERecord?id=CVE-2025-55184) (DoS - incomplete fix)
+- [CVE-2025-55183](https://www.cve.org/CVERecord?id=CVE-2025-55183) (Source Code Exposure)
+- [CVE-2025-55182](https://www.cve.org/CVERecord?id=CVE-2025-55182) (RCE - Dec 3)
 
 ---
 

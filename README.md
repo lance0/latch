@@ -1,6 +1,6 @@
 # Latch
 
-> **⚠️ Security Update (December 2025):** CVE-2025-55182 affects React Server Components. Latch v0.4.6+ requires patched versions: `next>=15.0.5`, `react>=19.0.1`. See [SECURITY.md](./SECURITY.md) for details.
+> **⚠️ Security Update (December 11, 2025):** Additional vulnerabilities (CVE-2025-67779, CVE-2025-55183) found in React Server Components. Latch v0.4.7+ requires: `next>=15.0.7`, `react>=19.0.1`. See [SECURITY.md](./SECURITY.md) for required versions per release line.
 
 **Modern OIDC for Next.js and Secure Clouds**
 

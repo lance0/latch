@@ -5,6 +5,33 @@ All notable changes to Latch will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.7] - 2025-12-11
+
+### Security
+- **IMPORTANT**: Updated peer dependencies for additional CVEs discovered after initial React2Shell fix
+  - `next: >=15.0.7` (was `>=15.0.5`) - Required for complete DoS fix
+  - CVE-2025-55184 / CVE-2025-67779: Denial of Service (High Severity)
+  - CVE-2025-55183: Source Code Exposure (Medium Severity)
+- **Example apps**: Updated to use Next.js 16.0.10 (was 16.0.7)
+- **Note**: The initial fix for CVE-2025-55184 was incomplete. CVE-2025-67779 is the complete fix.
+
+### Required Next.js Versions
+| Version Line | Minimum Required |
+|--------------|------------------|
+| 14.x         | 14.2.35          |
+| 15.0.x       | 15.0.7           |
+| 15.1.x       | 15.1.11          |
+| 15.2.x       | 15.2.8           |
+| 15.3.x       | 15.3.8           |
+| 15.4.x       | 15.4.10          |
+| 15.5.x       | 15.5.9           |
+| 16.0.x       | 16.0.10          |
+
+### Links
+- [Next.js Security Update (Dec 11)](https://nextjs.org/blog/security-update-december-2025)
+- [CVE-2025-67779](https://www.cve.org/CVERecord?id=CVE-2025-67779) (Complete DoS fix)
+- [CVE-2025-55183](https://www.cve.org/CVERecord?id=CVE-2025-55183) (Source Code Exposure)
+
 ## [0.4.6] - 2025-12-04
 
 ### Security
